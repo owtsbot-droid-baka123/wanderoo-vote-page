@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wanderoo">
+<title>Wanderoo Votes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="bar">
+  <div class="bar-top">
+    <span class="dot" id="dot" aria-hidden="true"></span>
+    <strong id="backendName">Wanderoo</strong>
+    <span class="conn" id="conn">Connecting…</span>
+  </div>
+  <div class="bar-nums" id="nums" hidden>
+    <div class="big"><span id="votes">0</span><em id="ofCap">of 300</em></div>
+    <div class="side">
+      <div><span id="rate">0</span><em>per min</em></div>
+      <div><span id="countdown">3:00</span><em>left</em></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="alert" class="alert" hidden></div>
+
+  <section class="card" id="startCard">
+    <label class="lbl" for="url">Survey link</label>
+    <div class="row">
+      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://…">
+      <button id="paste" class="ghost" type="button">Paste</button>
+    </div>
+    <p class="hint" id="urlHint" hidden></p>
+    <button id="start" class="primary big-btn" type="button">Start</button>
+    <div class="row gap">
+      <button id="testRun" class="ghost grow" type="button">Test run (1 vote)</button>
+      <button id="startAll" class="ghost grow" type="button" hidden>Start all</button>
+    </div>
+  </section>
+
+  <section class="card" id="runCard" hidden>
+    <button id="stop" class="danger big-btn" type="button">Stop</button>
+    <p class="hint" id="runHint"></p>
+  </section>
+
+  <details class="card" id="settings">
+    <summary>Settings</summary>
+    <div class="grid">
+      <label class="lbl">Team
+        <input id="team" type="text" value="Wanderoo" autocapitalize="words">
+      </label>
+      <label class="lbl">Browsers
+        <input id="lanes" type="number" min="1" max="24" placeholder="auto">
+      </label>
+      <label class="lbl">Most browsers
+        <input id="maxLanes" type="number" min="1" max="24" placeholder="no limit">
+      </label>
+      <label class="lbl">Stop at votes
+        <input id="cap" type="number" min="1" max="2000" value="300">
+      </label>
+      <label class="lbl">Time limit (seconds)
+        <input id="seconds" type="number" min="10" max="3600" value="180">
+      </label>
+    </div>
+    <label class="check"><input id="skipAssets" type="checkbox"> Skip images and fonts (faster)</label>
+    <label class="check"><input id="headed" type="checkbox"> Show browser windows (Mac only)</label>
+    <label class="check"><input id="chrome" type="checkbox"> Use installed Google Chrome</label>
+    <div class="row gap tools">
+      <button id="health" class="ghost grow" type="button">Health check</button>
+      <button id="calibrate" class="ghost grow" type="button">Calibrate</button>
+    </div>
+    <hr>
+    <label class="lbl">This back end's address
+      <input id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://…">
+    </label>
+    <label class="lbl">Passcode
+      <input id="cfgKey" type="password" autocomplete="off" placeholder="passcode">
+    </label>
+    <button id="connect" class="primary" type="button">Connect</button>
+    <p class="hint">Your passcode stays on this phone. It is never sent to the website host.</p>
+  </details>
+
+  <section class="card" id="teamCard" hidden>
+    <h2>Team</h2>
+    <div id="teamStrip" class="strip"></div>
+    <p class="total"><span id="teamTotal">0</span> votes across <span id="teamCount">0</span> back ends</p>
+  </section>
+
+  <section class="card" id="shotCard" hidden>
+    <h2>Live browser</h2>
+    <img id="shot" alt="What one of the voting browsers is showing right now">
+  </section>
+
+  <section class="card" id="chartCard" hidden>
+    <h2>Votes over time</h2>
+    <canvas id="chart" height="150"></canvas>
+  </section>
+
+  <section class="card" id="qCard" hidden>
+    <h2>Questions found <span class="count" id="qCount">0</span></h2>
+    <div id="questions"></div>
+  </section>
+
+  <details class="card" id="logCard">
+    <summary>Activity log</summary>
+    <div id="log" class="log"></div>
+  </details>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<div id="lightbox" hidden><img id="lightboxImg" alt="Enlarged live browser view"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
