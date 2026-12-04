@@ -249,6 +249,7 @@
     $("testRun").disabled = running;
     $("runCard").hidden = !running;
     $("startCard").hidden = running;
+    if (!running) resetStop();
     if (!running && s.finishReason) {
       $("runHint").textContent = s.finishReason;
       if (state.wasRunning) {
@@ -480,9 +481,36 @@
     pollPeers();
   };
 
+  // Stop uses an in-page two-tap confirm instead of window.confirm(): native
+  // dialogs are unreliable on a home-screen (standalone) install, where they often
+  // never appear, so a single tap on Stop would seem to do nothing.
+  let stopArmedAt = 0;
+  function resetStop() {
+    stopArmedAt = 0;
+    const s = $("stop");
+    s.disabled = false;
+    s.classList.remove("armed", "stopping");
+    s.textContent = "Stop";
+  }
   $("stop").onclick = async () => {
-    if (!confirm("Stop voting now?")) return;
-    try { await api(null, "/api/stop", { method: "POST" }); } catch (e) { setAlert("Could not stop: " + e.message); }
+    const s = $("stop");
+    const now = Date.now();
+    if (now - stopArmedAt > 3000) {           // first tap: arm for 3 s
+      stopArmedAt = now;
+      s.textContent = "Tap again to stop";
+      s.classList.add("armed");
+      setTimeout(() => { if (Date.now() - stopArmedAt >= 3000 && !s.classList.contains("stopping")) resetStop(); }, 3100);
+      return;
+    }
+    stopArmedAt = 0;                            // second tap: actually stop
+    s.classList.remove("armed");
+    s.classList.add("stopping");
+    s.textContent = "Stopping\u2026";
+    s.disabled = true;
+    try {
+      const r = await api(null, "/api/stop", { method: "POST" });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); setAlert(j.detail || "Could not stop."); resetStop(); }
+    } catch (e) { setAlert("Could not stop: " + e.message); resetStop(); }
   };
 
   $("connect").onclick = async () => {

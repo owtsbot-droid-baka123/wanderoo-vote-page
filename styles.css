@@ -224,3 +224,8 @@ button:active { transform: translateY(1px); }
   #startCard, #alert, #bar, #runCard { grid-column: 1 / -1; }
   .log { max-height: 320px; }
 }
+
+/* Stop button: armed (awaiting the second tap) and stopping states. */
+button.danger.armed { background: #ff8a3d; color: #1a1206; animation: armpulse 1s infinite; }
+@keyframes armpulse { 50% { opacity: .72; } }
+button.danger.stopping { background: #7a3b3a; color: #ffd9d7; }
